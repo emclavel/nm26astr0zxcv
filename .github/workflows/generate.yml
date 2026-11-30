@@ -5,7 +5,10 @@ permissions:
 
 on:
   schedule:
-    - cron: "27 5 * * *" # 00:27 UTC−5 / 01:27 UTC−4
+   # 00:05 Montréal (UTC−5) = 05:05 UTC
+    - cron: "5 5 * * *"
+    # 05:05 Montréal (UTC−5) = 10:05 UTC
+    - cron: "5 10 * * *"
   workflow_dispatch:      # permet de lancer à la main
 
 jobs:
