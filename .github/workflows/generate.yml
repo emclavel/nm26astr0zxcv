@@ -5,9 +5,11 @@ permissions:
 
 on:
   schedule:
-   # 00:05 Montréal (UTC−5) = 05:05 UTC
+    # 00:05 Montréal pendant l’heure avancée (UTC−4)
+    - cron: "5 4 * * *"
+    # 00:05 Montréal pendant l’heure normale (UTC−5)
     - cron: "5 5 * * *"
-    # 05:05 Montréal (UTC−5) = 10:05 UTC
+    # Rafraîchissement supplémentaire à 05:05 Montréal (UTC−5)
     - cron: "5 10 * * *"
   workflow_dispatch:      # permet de lancer à la main
 
@@ -36,6 +38,6 @@ jobs:
         run: |
           git config user.name "nm26-astro-bot"
           git config user.email "astro@bot"
-          git add horoscope.json
+          git add horoscope.json public/horoscope.json
           git commit -m "Update daily horoscope JSON" || echo "No changes"
           git push

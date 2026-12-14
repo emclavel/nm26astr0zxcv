@@ -129,10 +129,9 @@ const run = async () => {
     }
   };
 
-  fs.writeFileSync(
-    "horoscope.json",
-    JSON.stringify(json, null, 2)
-  );
+  const jsonText = JSON.stringify(json, null, 2);
+  fs.writeFileSync("horoscope.json", jsonText);
+  fs.writeFileSync("public/horoscope.json", jsonText);
 
   console.log("JSON généré avec succès");
 };
